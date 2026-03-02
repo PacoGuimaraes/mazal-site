@@ -51,15 +51,15 @@ export default function Portfolio() {
             {duplicatedImages.map((img, index) => (
               <div
                 key={index}
-                className="flex-shrink-0 px-4"
+                className="flex-shrink-0 px-2 md:px-4"
               >
-                <div className="relative w-[400px] h-[300px] md:w-[500px] md:h-[375px]">
+                <div className="relative w-[280px] h-[210px] md:w-[500px] md:h-[375px]">
                   <Image
                     src={img.src}
                     alt={img.alt}
                     fill
                     className="object-contain"
-                    sizes="(max-width: 768px) 400px, 500px"
+                    sizes="(max-width: 768px) 280px, 500px"
                   />
                 </div>
               </div>
@@ -79,6 +79,11 @@ export default function Portfolio() {
         }
         .animate-carousel {
           animation: carousel 24s linear infinite;
+        }
+        @media (max-width: 767px) {
+          .animate-carousel {
+            animation-duration: 16s;
+          }
         }
       `}</style>
     </section>
