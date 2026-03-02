@@ -1,26 +1,119 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-mazal-blue: #064086;
+  --color-mazal-orange: #FD9335;
+  --color-mazal-sky: #0CBEE1;
+  --color-mazal-dark: #0a1628;
+  --color-mazal-gray: #f5f7fa;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  --background: #0a1628;
+  --foreground: #ededed;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+/* Background da home */
+.home-bg-logo {
+  background-image: url('/fundoteste.avif');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #1a2744;
+}
+::-webkit-scrollbar-thumb {
+  background: #064086;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0CBEE1;
+}
+
+/* Eye pattern background */
+.eye-pattern {
+  background-image: radial-gradient(circle at 20% 50%, rgba(6,64,134,0.03) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(12,190,225,0.03) 0%, transparent 50%),
+                    radial-gradient(circle at 50% 80%, rgba(253,147,53,0.02) 0%, transparent 50%);
+}
+
+.dark .eye-pattern {
+  background-image: radial-gradient(circle at 20% 50%, rgba(6,64,134,0.15) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(12,190,225,0.08) 0%, transparent 50%),
+                    radial-gradient(circle at 50% 80%, rgba(253,147,53,0.05) 0%, transparent 50%);
+}
+
+/* Loader animation - Eye element */
+.eye-loader {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 3px solid #064086;
+  border-top-color: #0CBEE1;
+  animation: spin 1s linear infinite;
+  position: relative;
+}
+.eye-loader::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #064086, #0CBEE1);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #064086, #0CBEE1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass morphism card */
+.glass-card {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(6,64,134,0.1);
+}
+.dark .glass-card {
+  background: rgba(10,22,40,0.7);
+  border: 1px solid rgba(12,190,225,0.15);
 }
